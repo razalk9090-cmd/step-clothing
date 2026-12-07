@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout — STEP Clothing</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="icon" type="image/png" href="assets/logo-dark.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261207d" />
+</head>
+<body class="co-body">
+
+  <header class="co-header">
+    <div class="co-header__inner">
+      <a href="index.html" class="co-logo" aria-label="STEP Clothing"><img src="assets/logo-dark.png" alt="STEP Clothing" /></a>
+      <div class="co-header__right">
+        <span class="co-secure">
+          <svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+          <span data-i18n="co_secure">Secure checkout</span>
+        </span>
+        <button class="lang-btn" id="langBtn" aria-label="Switch language">العربية</button>
+        <a href="index.html#bag" class="icon-btn" aria-label="Bag">
+          <svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="checkout">
+    <!-- Mobile: collapsible order summary -->
+    <button class="co-toggle" id="summaryToggle" type="button" aria-expanded="false">
+      <span class="co-toggle__label">
+        <svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span id="toggleText">Show order summary</span>
+        <svg class="co-toggle__chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+      </span>
+      <strong id="toggleTotal"></strong>
+    </button>
+
+    <div class="co-grid" id="coGrid">
+      <form class="co-main" id="coForm" novalidate>
+
+        <section class="co-section">
+          <h2><span class="co-step">1</span><span data-i18n="co_contact">Contact</span></h2>
+          <div class="field">
+            <label for="fPhone" data-i18n="co_phone">Mobile number</label>
+            <div class="field__prefix"><span dir="ltr">+974</span><input id="fPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="9" dir="ltr" required /></div>
+            <small class="field__help" data-i18n="co_phone_help">We'll confirm your order on this number.</small>
+            <small class="field__err" data-err="phone"></small>
+          </div>
+          <div class="field">
+            <label for="fEmail" data-i18n="co_email">Email (optional)</label>
+            <input id="fEmail" name="email" type="email" autocomplete="email" dir="ltr" />
+            <small class="field__err" data-err="email"></small>
+          </div>
+        </section>
+
+        <section class="co-section">
+          <h2><span class="co-step">2</span><span data-i18n="co_ship">Delivery address</span></h2>
+          <div class="field">
+            <label for="fCountry" data-i18n="co_country">Country</label>
+            <select id="fCountry" disabled><option data-i18n="co_qatar">Qatar</option></select>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="fFirst" data-i18n="co_first">First name</label>
+              <input id="fFirst" name="first" autocomplete="given-name" required />
+              <small class="field__err" data-err="first"></small>
+            </div>
+            <div class="field">
+              <label for="fLast" data-i18n="co_last">Last name</label>
+              <input id="fLast" name="last" autocomplete="family-name" required />
+              <small class="field__err" data-err="last"></small>
+            </div>
+          </div>
+          <div class="field">
+            <label for="fArea" data-i18n="co_area">Area / city</label>
+            <select id="fArea" name="area" required></select>
+            <small class="field__err" data-err="area"></small>
+          </div>
+          <div class="field">
+            <label for="fAddress" data-i18n="co_address">Zone, street and building number</label>
+            <input id="fAddress" name="address" autocomplete="street-address" required />
+            <small class="field__help" data-i18n="co_address_help">You'll find these on the blue plate on your building.</small>
+            <small class="field__err" data-err="address"></small>
+          </div>
+          <div class="field">
+            <label for="fApt" data-i18n="co_apt">Apartment, villa or landmark (optional)</label>
+            <input id="fApt" name="apt" />
+          </div>
+          <div class="field">
+            <label for="fMaps" data-i18n="co_maps">Google Maps location link (optional)</label>
+            <input id="fMaps" name="maps" type="url" dir="ltr" placeholder="https://maps.app.goo.gl/…" />
+          </div>
+        </section>
+
+        <section class="co-section">
+          <h2><span class="co-step">3</span><span data-i18n="co_method">Delivery method</span></h2>
+          <div class="choice-list" id="deliveryList"></div>
+        </section>
+
+        <section class="co-section">
+          <h2><span class="co-step">4</span><span data-i18n="co_payment">Payment</span></h2>
+          <div class="choice-list">
+            <label class="choice is-checked">
+              <input type="radio" name="payment" value="cod" checked />
+              <span class="choice__body">
+                <strong data-i18n="co_cod">Cash on delivery</strong>
+                <small data-i18n="co_cod_sub">Pay in cash when your order arrives.</small>
+              </span>
+              <svg class="choice__icon" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>
+            </label>
+          </div>
+          <p class="co-note">
+            <svg viewBox="0 0 32 32"><path fill="currentColor" stroke="none" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3z"/></svg>
+            <span data-i18n="co_confirm_note">We confirm every order with you on WhatsApp before delivery.</span>
+          </p>
+          <div class="field">
+            <label for="fNote" data-i18n="co_note">Order note (optional)</label>
+            <textarea id="fNote" name="note" rows="3" data-i18n-ph="co_note_ph"></textarea>
+          </div>
+        </section>
+
+        <button class="btn btn--dark btn--block co-submit" type="submit" id="placeBtn">
+          <span data-i18n="co_place">Complete order</span><span class="co-submit__total" id="placeTotal"></span>
+        </button>
+        <a href="index.html#bag" class="co-back" data-i18n="co_back">Return to bag</a>
+      </form>
+
+      <aside class="co-side" id="coSide">
+        <h2 class="co-side__title" data-i18n="co_summary">Order summary</h2>
+        <div class="co-items" id="coItems"></div>
+        <form class="co-code" id="codeForm" hidden>
+          <input id="fCode" data-i18n-ph="co_code_ph" autocomplete="off" />
+          <button class="btn btn--outline" type="submit" data-i18n="co_apply">Apply</button>
+          <small class="field__err" id="codeErr"></small>
+        </form>
+        <dl class="co-totals" id="coTotals"></dl>
+      </aside>
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="store.js?v=20261207d"></script>
+  <script src="checkout.js?v=20261207d"></script>
+</body>
+</html>
